@@ -34,7 +34,14 @@ const getObsDetails = function getObsDetails(state) {
 		}
 		
 		let openClosed = inter.member_to ? 'closed' : 'imo';
-		const location = locations[0] || {};
+
+		const location =
+			locations.find((l) => l.valid_to == null) ||           // still open
+			[...locations].sort(
+				(a, b) => new Date(b.valid_to) - new Date(a.valid_to) // most recently closed
+			)[0] ||
+			{};
+
 		const lat = parseFloat(location.latitude);
 		const lon = parseFloat(location.longitude);
 		const elevation = parseFloat(location.elevation);
